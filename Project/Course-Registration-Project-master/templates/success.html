@@ -1,0 +1,17 @@
+{% extends "profile.html" %}
+{% block title %}Course Registration System | Success{% endblock %}
+
+{% block content %}
+<div class="container mt-4" style="max-width: 640px;">
+    {% if message %}
+    <div class="alert alert-success text-center" role="alert">
+        {{ message }}
+    </div>
+    {% endif %}
+    <div class="text-center mt-4">
+        <a href="/my_courses" class="btn btn-primary mx-1">My Courses</a>
+        <a href="/profile" class="btn btn-outline-primary mx-1">Browse Courses</a>
+        <a href="/register" class="btn btn-outline-secondary mx-1">Register Another</a>
+    </div>
+</div>
+{% endblock %}

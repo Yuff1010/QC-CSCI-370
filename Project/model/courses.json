@@ -1,0 +1,144 @@
+{
+    "Courses": [
+        {
+            "Name": "CS 101",
+            "Description": "Intro to CS",
+            "PreReqs": [],
+            "Sections": [
+                {
+                    "SectionID": 1240,
+                    "Professor": "John Doe",
+                    "Location": "Science 513",
+                    "MaxSeats": 100,
+                    "AvailableSeats": 15,
+                    "MeetingDays": [
+                        {
+                            "Day": "Monday",
+                            "StartTime": 1100,
+                            "EndTime": 1200
+                        },
+                        {
+                            "Day": "Wednesday",
+                            "StartTime": 1100,
+                            "EndTime": 1200
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Name": "MATH 201",
+            "Description": "Calculus I",
+            "PreReqs": [
+                "MATH 101"
+            ],
+            "Sections": [
+                {
+                    "SectionID": 2315,
+                    "Professor": "Sarah Johnson",
+                    "Location": "Math 204",
+                    "MaxSeats": 80,
+                    "AvailableSeats": 22,
+                    "MeetingDays": [
+                        {
+                            "Day": "Tuesday",
+                            "StartTime": 900,
+                            "EndTime": 1030
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Name": "ENG 220",
+            "Description": "Technical Writing",
+            "PreReqs": [
+                "ENG 101"
+            ],
+            "Sections": [
+                {
+                    "SectionID": 3421,
+                    "Professor": "Emily Carter",
+                    "Location": "Humanities 112",
+                    "MaxSeats": 40,
+                    "AvailableSeats": 8,
+                    "MeetingDays": [
+                        {
+                            "Day": "Monday",
+                            "StartTime": 1400,
+                            "EndTime": 1530
+                        },
+                        {
+                            "Day": "Wednesday",
+                            "StartTime": 1400,
+                            "EndTime": 1530
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Name": "PHYS 150",
+            "Description": "General Physics",
+            "PreReqs": [
+                "MATH 201"
+            ],
+            "Sections": [
+                {
+                    "SectionID": 4157,
+                    "Professor": "Michael Brown",
+                    "Location": "Physics 301",
+                    "MaxSeats": 60,
+                    "AvailableSeats": 12,
+                    "MeetingDays": [
+                        {
+                            "Day": "Thursday",
+                            "StartTime": 1300,
+                            "EndTime": 1600
+                        }
+                    ]
+                },
+                {
+                    "SectionID": 4158,
+                    "Professor": "Lisa Chen",
+                    "Location": "Physics 305",
+                    "MaxSeats": 60,
+                    "AvailableSeats": 27,
+                    "MeetingDays": [
+                        {
+                            "Day": "Tuesday",
+                            "StartTime": 1300,
+                            "EndTime": 1430
+                        },
+                        {
+                            "Day": "Thursday",
+                            "StartTime": 1300,
+                            "EndTime": 1430
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Name": "HIST 110",
+            "Description": "World History",
+            "PreReqs": [],
+            "Sections": [
+                {
+                    "SectionID": 5284,
+                    "Professor": "Robert Davis",
+                    "Location": "Liberal Arts 210",
+                    "MaxSeats": 50,
+                    "AvailableSeats": 19,
+                    "MeetingDays": [
+                        {
+                            "Day": "Friday",
+                            "StartTime": 1000,
+                            "EndTime": 1200
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

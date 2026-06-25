@@ -1,0 +1,110 @@
+{% extends "base2.html" %}
+{% block title %}Course Registration System | Register{% endblock %}
+
+{% block content %}
+{% if message %}
+<div class="alert alert-secondary" role="alert">
+    <p><center>{{ message }}</center></p>
+</div>
+{% endif %}
+<style>
+  .login-form { width: 480px; margin: 50px auto; font-size: 15px; }
+  .login-form form {
+      margin-bottom: 15px;
+      background: #f7f7f7;
+      box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
+      padding: 30px;
+  }
+  .login-form h4 { margin: 0 0 5px; }
+  .form-control, .btn { min-height: 38px; border-radius: 2px; }
+  .btn { font-size: 15px; font-weight: bold; }
+  .course-info .card-body { font-size: 14px; }
+</style>
+<div class="login-form">
+  {% if user and courses_list %}
+  <form action="" method="post">
+    <h4>Register for a Course</h4>
+    <p class="text-muted mb-3">Signed in as <strong>{{ user['email'] }}</strong></p>
+
+    <div class="form-group">
+      <label for="course_name">Course name</label>
+      <select class="form-control" name="course_name" id="course_name">
+        {% for i in range(0, len) %}
+        <option value="{{ i }}">{{ courses_list[i]['course_name'] }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="section_id">Time / Section</label>
+      <select class="form-control" name="section_id" id="section_id"></select>
+    </div>
+
+    <div class="card mb-3 course-info">
+      <div class="card-body py-2">
+        <p class="mb-1"><strong>Meeting days:</strong> <span id="info-meeting">—</span></p>
+        <p class="mb-1"><strong>Professor:</strong> <span id="info-professor">—</span></p>
+        <p class="mb-1"><strong>Location:</strong> <span id="info-location">—</span></p>
+        <p class="mb-0"><strong>Availability:</strong> <span id="info-seats">—</span></p>
+      </div>
+    </div>
+
+    <button type="submit" id="submitForm" class="btn btn-primary">Register</button>
+  </form>
+
+  <script>
+    (function(){
+      var COURSES = {{ courses_list | tojson }};
+      var courseSel = document.getElementById('course_name');
+      var sectionSel = document.getElementById('section_id');
+      var submitBtn = document.getElementById('submitForm');
+
+      function setInfo(meeting, professor, location, seats){
+        document.getElementById('info-meeting').textContent   = meeting   || '—';
+        document.getElementById('info-professor').textContent = professor || '—';
+        document.getElementById('info-location').textContent  = location  || '—';
+        document.getElementById('info-seats').textContent     = seats     || '—';
+      }
+
+      function updateInfo(){
+        var opt = sectionSel.options[sectionSel.selectedIndex];
+        if (!opt) {
+          setInfo('No sections available — cannot register yet', '', '', '');
+          submitBtn.disabled = true;
+          return;
+        }
+        submitBtn.disabled = false;
+        setInfo(
+          opt.getAttribute('data-meeting'),
+          opt.getAttribute('data-professor'),
+          opt.getAttribute('data-location'),
+          'Seats: ' + opt.getAttribute('data-seats')
+        );
+      }
+
+      function populateSections(){
+        var course = COURSES[parseInt(courseSel.value, 10)] || {};
+        var views = course.section_views || [];
+        sectionSel.innerHTML = '';
+        views.forEach(function(sv){
+          var opt = document.createElement('option');
+          opt.value = sv.section_id;
+          opt.textContent = sv.meeting_times + '  —  ' + sv.professor;
+          opt.setAttribute('data-meeting', sv.meeting_times);
+          opt.setAttribute('data-professor', sv.professor);
+          opt.setAttribute('data-location', sv.location);
+          opt.setAttribute('data-seats', sv.seats);
+          sectionSel.appendChild(opt);
+        });
+        sectionSel.disabled = views.length === 0;
+        updateInfo();
+      }
+
+      courseSel.addEventListener('change', populateSections);
+      sectionSel.addEventListener('change', updateInfo);
+      populateSections();
+    })();
+  </script>
+  {% endif %}
+</div>
+{% endblock %}

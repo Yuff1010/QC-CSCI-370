@@ -1,0 +1,44 @@
+{% include "base2.html" %}
+{% block content %}
+
+<div class="container my-5">
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <h2 class="mb-0">My Courses</h2>
+    <a class="btn btn-primary" href="/register">Register More Courses</a>
+  </div>
+
+  {% if courses %}
+  <div class="row">
+    {% for course in courses %}
+    <div class="col-md-6 mb-3">
+      <div class="card h-100">
+        <div class="card-body d-flex flex-column">
+          <h4 class="card-title">{{ course.course_name }}</h4>
+          <p class="card-text text-muted">{{ course.description }}</p>
+          <p class="mb-1"><strong>Section:</strong> {{ course.section_id }}</p>
+          <p class="mb-1"><strong>Professor:</strong> {{ course.professor }}</p>
+          <p class="mb-1"><strong>Location:</strong> {{ course.location }}</p>
+          <p class="mb-3"><strong>Meeting Time:</strong> {{ course.meeting_time }}</p>
+          <form action="/drop" method="post" class="mt-auto"
+                onsubmit="return confirm('Drop {{ course.course_name }}?');">
+            <input type="hidden" name="course_name" value="{{ course.course_name }}">
+            <input type="hidden" name="section_id" value="{{ course.section_id }}">
+            <button type="submit" class="btn btn-outline-danger btn-sm">Drop</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="card">
+    <div class="card-body">
+      <h4 class="card-title">No courses registered</h4>
+      <p class="card-text">You have not registered for any current courses yet.</p>
+      <a class="btn btn-primary" href="/register">Register Course</a>
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

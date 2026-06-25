@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Course Registration System{% endblock %}
+
+{% block content %}
+
+{% if message  %}
+    <div class="alert alert-secondary" role="alert">
+        <p><center>{{ message }}</center></p>
+    </div>
+{% endif %}
+<style>
+  body {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(246, 249, 252, 0.9), rgba(246, 249, 252, 0.96)),
+        url("https://images.unsplash.com/photo-1498243691581-b145c3f54a5a") center/cover fixed;
+  }
+
+  .login-form {
+      width: 340px;
+      margin: 80px auto;
+      font-size: 15px;
+  }
+  .login-form form {
+      margin-bottom: 15px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #d8e0ea;
+      border-radius: 8px;
+      box-shadow: 0 16px 40px rgba(31, 41, 55, 0.1);
+      padding: 30px;
+  }
+  .login-form h2 {
+      margin: 0 0 15px;
+  }
+  .form-control, .btn {
+      min-height: 38px;
+      border-radius: 2px;
+  }
+  .btn {        
+      font-size: 15px;
+      font-weight: bold;
+  }
+</style>
+
+<div class="login-form">
+  <form action="" method="post">
+    <div class="form-group">
+        <label for="InputEmail">Email address</label>
+        <input name="email" class="form-control" id="InputEmail"  placeholder="Enter email">
+        <small id="emailHelp" class="form-text text-muted">We'll never share your email with anyone else.</small>
+    </div>
+      <div class="form-group">
+        <label for="InputPassword">Password</label>
+        <input type="password" name="password" class="form-control" id="InputPassword" placeholder="Password">
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+</div>
+
+{% endblock %}

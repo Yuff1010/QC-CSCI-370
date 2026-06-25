@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course Registration System</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background:
+        linear-gradient(rgba(244, 247, 251, 0.84), rgba(244, 247, 251, 0.92)),
+        url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1") center/cover fixed;
+      color: #1f2937;
+      font-family: Arial, sans-serif;
+    }
+
+    .home-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .home-panel {
+      width: 100%;
+      max-width: 760px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #d8e0ea;
+      border-radius: 8px;
+      padding: 48px 36px;
+      box-shadow: 0 16px 40px rgba(31, 41, 55, 0.08);
+    }
+
+    .home-panel h1 {
+      margin-bottom: 16px;
+      font-size: 40px;
+      font-weight: 700;
+    }
+
+    .home-panel p {
+      max-width: 560px;
+      margin: 0 auto 28px;
+      color: #5b6675;
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .home-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .home-actions .btn {
+      min-width: 140px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="home-shell">
+    <section class="home-panel">
+      <h1>Course Registration System</h1>
+      {% if logged_in %}
+      <p>Welcome back, {{ user.email }}. Continue where you left off, or sign out below.</p>
+      <div class="home-actions">
+        {% if user.role == "Admin" %}
+        <a class="btn btn-primary btn-lg" href="/admin">Admin Dashboard</a>
+        {% else %}
+        <a class="btn btn-primary btn-lg" href="/profile">Browse Courses</a>
+        <a class="btn btn-outline-primary btn-lg" href="/my_courses">My Courses</a>
+        {% endif %}
+        <a class="btn btn-outline-secondary btn-lg" href="/logout">Logout</a>
+      </div>
+      {% else %}
+      <p>Sign in to browse available courses, register for classes, and manage your schedule.</p>
+      <div class="home-actions">
+        <a class="btn btn-primary btn-lg" href="/login">Login</a>
+        <a class="btn btn-outline-primary btn-lg" href="/signup">Sign Up</a>
+      </div>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

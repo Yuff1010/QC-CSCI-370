@@ -1,0 +1,30 @@
+{
+    "Students": [
+        {
+            "Email": "johndoe3591@school.org",
+            "Completed": [
+                "CS 101"
+            ],
+            "Current": [
+                {
+                    "Course": "MATH 201",
+                    "SectionID": 2315
+                },
+                {
+                    "Course": "HIST 110",
+                    "SectionID": 5284
+                }
+            ]
+        },
+        {
+            "Email": "bobross1999@school.org",
+            "Completed": [],
+            "Current": [
+                {
+                    "Course": "HIST 110",
+                    "SectionID": 5284
+                }
+            ]
+        }
+    ]
+}

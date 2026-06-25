@@ -1,0 +1,26 @@
+{
+    "Accounts": [
+        {
+            "Email": "System",
+            "Password": "SystemPass",
+            "Type": "Admin"
+        },
+        {
+            "Email": "professor@school.org",
+            "Password": "AdultPassword",
+            "Type": "Admin"
+        },
+        {
+            "Email": "johndoe3591@school.org",
+            "Password": "TopSecret123",
+            "Type": "Student"
+        },
+        {
+            "Email": "bobross1999@school.org",
+            "Password": "pandataco",
+            "Type": "Student",
+            "Phone": "555",
+            "Education": "CS"
+        }
+    ]
+}

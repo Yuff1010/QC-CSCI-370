@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Course Registration System | Add Section{% endblock %}
+
+{% block content %}
+
+{% if message %}
+<div class="alert alert-secondary" role="alert">
+    <p><center>{{ message }}</center></p>
+</div>
+{% endif %}
+<style>
+  .section-form {
+      width: 520px;
+      margin: 40px auto;
+      font-size: 15px;
+  }
+  .section-form form {
+      margin-bottom: 15px;
+      background: #f7f7f7;
+      box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
+      padding: 30px;
+  }
+  .form-control, .btn {
+      min-height: 38px;
+      border-radius: 2px;
+  }
+  .btn {
+      font-size: 15px;
+      font-weight: bold;
+  }
+  .section-form h4 { margin: 0 0 20px; }
+  .meeting-row { display: flex; gap: 10px; }
+  .meeting-row .form-group { flex: 1; }
+  .hint { color: #6c757d; font-size: 13px; }
+</style>
+<div class="section-form">
+  <form action="" method="post">
+    <h4>Add a Section to a Course</h4>
+    <p class="hint">A course needs at least one section before students can register for it.</p>
+
+    <div class="form-group">
+      <label for="course_name">Course</label>
+      <select class="form-control" name="course_name" id="course_name" required>
+        {% for course in courses_list %}
+        <option value="{{ course['course_name'] }}">{{ course['course_name'] }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="meeting-row">
+      <div class="form-group">
+        <label for="section_id">Section ID</label>
+        <input name="section_id" type="number" class="form-control" id="section_id" placeholder="e.g. 6001" required>
+      </div>
+      <div class="form-group">
+        <label for="professor">Professor</label>
+        <input name="professor" class="form-control" id="professor" placeholder="e.g. Jane Smith" required>
+      </div>
+    </div>
+
+    <div class="meeting-row">
+      <div class="form-group">
+        <label for="location">Location</label>
+        <input name="location" class="form-control" id="location" placeholder="e.g. Science 200" required>
+      </div>
+      <div class="form-group">
+        <label for="max_seats">Max Seats</label>
+        <input name="max_seats" type="number" min="1" class="form-control" id="max_seats" placeholder="e.g. 50" required>
+      </div>
+      <div class="form-group">
+        <label for="available_seats">Available Seats</label>
+        <input name="available_seats" type="number" min="0" class="form-control" id="available_seats" placeholder="defaults to max">
+      </div>
+    </div>
+
+    <label>Meeting Times <span class="hint">(use 24-hour HHMM, e.g. 1100 = 11:00 AM)</span></label>
+    <div class="meeting-row">
+      <div class="form-group">
+        <select class="form-control" name="day1" id="day1">
+          <option value="">-- Day 1 --</option>
+          <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+          <option>Thursday</option><option>Friday</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <input name="start1" type="number" class="form-control" placeholder="Start (1100)">
+      </div>
+      <div class="form-group">
+        <input name="end1" type="number" class="form-control" placeholder="End (1200)">
+      </div>
+    </div>
+    <div class="meeting-row">
+      <div class="form-group">
+        <select class="form-control" name="day2" id="day2">
+          <option value="">-- Day 2 (optional) --</option>
+          <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+          <option>Thursday</option><option>Friday</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <input name="start2" type="number" class="form-control" placeholder="Start (optional)">
+      </div>
+      <div class="form-group">
+        <input name="end2" type="number" class="form-control" placeholder="End (optional)">
+      </div>
+    </div>
+
+    <button type="submit" id="submitForm" class="btn btn-primary">Add Section</button>
+  </form>
+</div>
+{% endblock %}

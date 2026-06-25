@@ -1,0 +1,31 @@
+{% extends "profile.html" %}
+{% block title %}Course Registration System | Admin{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Admin Dashboard</h2>
+    <div class="row">
+        <div class="card mb-2 mx-4" style="color: teal; width: 18rem;">
+            <div class="card-body">
+              <h5 class="card-title">Number of Students</h5>
+              <h4 class="card-subtitle mb-2 text-muted">{{noOfStd}}</h4>
+              <a href="/users" class="card-link">User Details</a>
+
+            </div>
+        </div>
+        <div class="card mb-2 mx-4" style="color: teal; width: 18rem;">
+          <div class="card-body">
+            <h5 class="card-title">Number of Courses</h5>
+            <h4 class="card-subtitle mb-2 text-muted">{{noOfCourses}}</h4>
+            <a href="/add_course" class="card-link">Add</a>
+            <a href="/add_section" class="card-link">Add Section</a>
+            <a href="/update_course" class="card-link">Edit</a>
+            <a href="/del_course" class="card-link">Delete</a>
+
+          </div>
+      </div>
+    </div>
+</div>
+
+{% endblock %}
